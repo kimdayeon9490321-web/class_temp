@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server"
-import { createServerClient } from "@supabase/ssr"
+import { createServerClient, type CookieOptions } from "@supabase/ssr"
 
 const PROTECTED_PREFIXES = ["/cards", "/my"]
 const AUTH_PREFIX = "/auth"
@@ -17,7 +17,7 @@ export async function middleware(req: NextRequest) {
       getAll() {
         return req.cookies.getAll()
       },
-      setAll(cookiesToSet) {
+      setAll(cookiesToSet: { name: string; value: string; options: CookieOptions }[]) {
         for (const { name, value, options } of cookiesToSet) {
           res.cookies.set(name, value, options)
         }
@@ -47,4 +47,3 @@ export async function middleware(req: NextRequest) {
 export const config = {
   matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"]
 }
-

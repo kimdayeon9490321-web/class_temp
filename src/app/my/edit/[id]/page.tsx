@@ -5,8 +5,8 @@ import { getProfileRoleOrNull } from "@/lib/supabase/profile"
 import { getSupabaseEnvOrNull } from "@/lib/supabase/env"
 import { SetupNotice } from "@/app/_components/SetupNotice"
 
-export default async function EditMyCardPage({ params }: { params: { id: string } }) {
-  const { id } = params
+export default async function EditMyCardPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
   if (!getSupabaseEnvOrNull()) return <SetupNotice />
   const supabase = await createClient()
 
