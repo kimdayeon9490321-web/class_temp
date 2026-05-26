@@ -32,4 +32,4 @@ Vercel에 GitHub 저장소를 연결해 배포할 수 있습니다. 자세한 �
 ## DB 세팅 (Supabase SQL)
 `supabase/migrations/0001_init.sql`을 Supabase SQL Editor에서 실행하거나 Supabase CLI로 적용하세요.
 
-추가로, 같은 파일 안의 `school_domain` 값을 학교 도메인으로 확인/수정하세요. (현재: `cnu.ac.kr`)
+추가로, 같은 파일 안의 `school_domains` 값을 학교 도메인으로 확인/수정하세요. (현재: `cnu.ac.kr`, `o.cnu.ac.kr`)

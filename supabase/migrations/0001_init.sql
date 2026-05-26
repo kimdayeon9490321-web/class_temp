@@ -40,13 +40,13 @@ for each row execute function public.set_updated_at();
 create or replace function public.handle_new_user()
 returns trigger language plpgsql security definer set search_path = public as $$
 declare
-  -- 학교 도메인(충남대학교): 'cnu.ac.kr'
-  --       동적으로 관리하려면 별도 settings 테이블/함수로 분리하는 방식을 추천합니다.
-  school_domain text := 'cnu.ac.kr';
+  -- 학교 도메인(충남대학교): 'cnu.ac.kr' 또는 'o.cnu.ac.kr'
+  -- TODO: 필요시 학교 도메인을 추가/수정하세요.
+  school_domains text[] := array['cnu.ac.kr', 'o.cnu.ac.kr'];
   user_domain text := lower(split_part(new.email, '@', 2));
   computed_role text := 'viewer';
 begin
-  if school_domain is not null and user_domain = lower(school_domain) then
+  if user_domain = any(school_domains) then
     computed_role := 'student';
   end if;
 
