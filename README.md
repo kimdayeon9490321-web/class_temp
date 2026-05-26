@@ -26,6 +26,9 @@ npm install
 npm run dev
 ```
 
+## Vercel 배포
+Vercel에 GitHub 저장소를 연결해 배포할 수 있습니다. 자세한 순서는 `DEPLOYMENT.md`를 참고하세요.
+
 ## DB 세팅 (Supabase SQL)
 `supabase/migrations/0001_init.sql`을 Supabase SQL Editor에서 실행하거나 Supabase CLI로 적용하세요.
 
